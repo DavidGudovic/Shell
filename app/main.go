@@ -1,24 +1,18 @@
 package main
 
 import (
-	"bufio"
-	"fmt"
-	"os"
+	"github.com/codecrafters-io/shell-starter-go/internal/shell"
+	"github.com/codecrafters-io/shell-starter-go/internal/stdio"
 )
 
 func main() {
-	for {
-		fmt.Print("$ ")
-		command, err := bufio.NewReader(os.Stdin).ReadString('\n')
-
-		if err != nil {
-			panic(err)
-		}
-
-		if (command[:len(command)-1]) == "exit" {
-			break
-		}
-
-		fmt.Println(command[:len(command)-1] + ": command not found")
-	}
+	shell.NewShell(
+		stdio.NewStdinReader(),
+		stdio.NewWhitespaceParser(),
+		stdio.NewStdoutWriter(),
+	).
+		RegisterCommand(shell.NewCommand("echo", shell.EchoBuiltin)).
+		RegisterCommand(shell.NewCommand("exit", shell.ExitBuiltin)).
+		RegisterPanicHandler(shell.DefaultPanicHandler).
+		Run()
 }
