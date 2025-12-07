@@ -70,7 +70,7 @@ func (s *Shell) Run() {
 				s.writer.Writef("Error executing command %s: %v\n", cmd, err)
 			}
 		} else {
-			s.writer.Writef("Command not found: %s\n", cmd)
+			s.writer.Writef("%s: command not found\n", cmd)
 		}
 	}
 }
