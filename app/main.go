@@ -16,7 +16,7 @@ func main() {
 		}
 
 		if command == "exit" {
-			break
+			panic("Exiting the shell.")
 		}
 
 		fmt.Println(command[:len(command)-1] + ": command not found")
