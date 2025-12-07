@@ -4,7 +4,7 @@ func EchoBuiltin(s *Shell, args []string) error {
 	output := ""
 
 	for _, arg := range args {
-		output += arg + ""
+		output += arg + " "
 	}
 
 	s.writer.Writeln(output)
