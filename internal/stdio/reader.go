@@ -1,6 +1,9 @@
 package stdio
 
-import "fmt"
+import (
+	"bufio"
+	"os"
+)
 
 type Reader struct{}
 
@@ -9,12 +12,11 @@ func NewStdinReader() *Reader {
 }
 
 func (r *Reader) ReadInput() (string, error) {
-	var input string
-	_, err := fmt.Scanln(&input)
+	readString, err := bufio.NewReader(os.Stdin).ReadString('\n')
 
 	if err != nil {
 		return "", err
 	}
 
-	return input, nil
+	return readString[:len(readString)-1], nil
 }

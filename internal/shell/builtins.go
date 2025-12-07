@@ -1,7 +1,5 @@
 package shell
 
-type BuiltinFunc func(s *Shell, args []string) error
-
 func EchoBuiltin(s *Shell, args []string) error {
 	output := ""
 

@@ -10,6 +10,11 @@ type Shell struct {
 	writer   OutputWriter
 }
 
+type Command struct {
+	Name    string
+	Handler CommandHandlerFunc
+}
+
 type InputReader interface {
 	ReadInput() (string, error)
 }
@@ -23,10 +28,7 @@ type OutputWriter interface {
 	Writef(format string, a ...interface{})
 }
 
-type Command struct {
-	Name    string
-	Handler BuiltinFunc
-}
+type CommandHandlerFunc func(s *Shell, args []string) error
 
 func NewShell(r InputReader, p InputParser, w OutputWriter) *Shell {
 	return &Shell{
@@ -38,7 +40,7 @@ func NewShell(r InputReader, p InputParser, w OutputWriter) *Shell {
 	}
 }
 
-func NewCommand(name string, handler BuiltinFunc) Command {
+func NewCommand(name string, handler CommandHandlerFunc) Command {
 	return Command{
 		Name:    name,
 		Handler: handler,
