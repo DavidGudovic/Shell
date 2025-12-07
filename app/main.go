@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"strings"
 )
 
 func main() {
@@ -15,7 +16,7 @@ func main() {
 			panic(err)
 		}
 
-		if command == "exit" {
+		if strings.Trim(command, " ") == "exit" {
 			panic("Exiting the shell.")
 		}
 
